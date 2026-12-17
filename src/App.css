@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+* {
+  font-family: "Inter", sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primary-bg-colour: #1c1c1c;
+  --secondary-bg-colour: #ffffff;
+  --cont-bg-colour: #ffffff;
+  --primary-btn-colour: #155dfc;
+  --secondary-btn-colour: #f3f4f6;
+  --text-heading-colour: #101828;
+  --text-sub-heading-colour: #4a5565;
+  --primary-text-body-colour: #4a5565;
+  --secondary-text-body-colour: #101828;
+  --primary-border-colour: #d1d5dc;
+  --secondary-border-colour: #e5e7eb;
+  --question-text-colour: #9810fa;
+  --answer-text-colour: #9810fa;
+}
+
+body {
+  background-color: var(--primary-bg-colour);
+} /*# sourceMappingURL=App.css.map */

@@ -1,0 +1,372 @@
+@use "../styles/variables" as *;
+
+.generate {
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    // align-items: start;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // ── Input Panel ────────────────────────────────────────────────────────────
+  &__input-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+
+    svg {
+      color: $accent;
+    }
+  }
+
+  &__input {
+    background: rgba($bg-hover, 0.5);
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    padding: 10px 14px;
+    font-family: $font-body;
+    font-size: 14px;
+    color: $text-primary;
+    outline: none;
+    transition: $transition-fast;
+    width: 100%;
+
+    &::placeholder {
+      color: $text-muted;
+    }
+
+    &:focus {
+      border-color: rgba($accent, 0.5);
+      background: rgba($bg-hover, 0.8);
+    }
+  }
+
+  &__textarea {
+    @extend .generate__input;
+    height: 220px;
+    resize: vertical;
+    line-height: 1.7;
+  }
+
+  &__char-count {
+    font-size: 11px;
+    color: $text-muted;
+    font-family: $font-mono;
+    text-align: right;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba($danger, 0.1);
+    border: 1px solid rgba($danger, 0.25);
+    border-radius: $radius-md;
+    font-size: 13px;
+    color: $danger;
+  }
+
+  &__toast {
+    position: fixed;
+    right: 24px;
+    top: 24px;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fff;
+    border: 1px solid $border-light;
+    border-radius: $radius-lg;
+    font-size: 13px;
+    color: $text-primary;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    animation: generate-toast-slide-down 0.3s ease-out both;
+
+    &--leaving {
+      animation: generate-toast-slide-up 0.3s ease-in both;
+    }
+  }
+
+  @keyframes generate-toast-slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes generate-toast-slide-up {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+  }
+
+  &__toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    color: #fff;
+    background: $success;
+    border-radius: 50%;
+  }
+
+  &__btn {
+    width: auto;
+    align-self: flex-start;
+  }
+
+  &__spinner {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  // ── Preview Panel ──────────────────────────────────────────────────────────
+  &__preview-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__preview-title {
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__preview-note {
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  &__preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 48px 24px;
+    border: 1px dashed $border;
+    border-radius: $radius-lg;
+    text-align: center;
+    color: $text-muted;
+
+    svg {
+      color: $text-muted;
+      margin-bottom: 4px;
+    }
+
+    p {
+      font-size: 15px;
+      color: $text-secondary;
+    }
+
+    span {
+      font-size: 12px;
+      color: $text-muted;
+    }
+  }
+
+  &__cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+// ─── Preview Card ─────────────────────────────────────────────────────────────
+.preview-card {
+  background: $bg-cont;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: $transition-fast;
+
+  &:hover {
+    border-color: $border-light;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__topic {
+    font-size: 11px;
+    font-weight: 500;
+    color: $accent;
+    font-family: $font-mono;
+    background: rgba($accent, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  &__cda {
+    font-size: 11px;
+    font-family: $font-mono;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  &__front {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-primary;
+    line-height: 1.5;
+  }
+
+  &__back {
+    font-size: 13px;
+    color: $text-secondary;
+    line-height: 1.6;
+    padding-top: 8px;
+    border-top: 1px solid $border;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  &__ef {
+    font-size: 11px;
+    font-family: $font-mono;
+    color: $text-muted;
+  }
+}
+
+// ─── CDA Color Variants ───────────────────────────────────────────────────────
+.cda--1 {
+  background: rgba(#4caf82, 0.12);
+  color: #4caf82;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--2 {
+  background: rgba(#7ec87e, 0.12);
+  color: #7ec87e;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--3 {
+  background: rgba(#e8c23a, 0.12);
+  color: #e8c23a;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--4 {
+  background: rgba(#e8943a, 0.12);
+  color: #e8943a;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--5 {
+  background: rgba(#e05c5c, 0.12);
+  color: #e05c5c;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+
+// ─── Mobile Responsive ────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .generate {
+    &__toast {
+      right: 16px;
+      top: 72px;
+      left: 16px;
+    }
+
+    &__layout {
+      gap: 16px;
+    }
+
+    &__textarea {
+      min-height: 140px;
+    }
+
+    &__preview-actions {
+      flex-direction: column;
+      align-items: stretch;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}

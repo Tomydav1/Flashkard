@@ -1,0 +1,435 @@
+@use "../styles/variables" as *;
+
+// ─── Courses List ─────────────────────────────────────────────────────────────
+.courses {
+  &__add-btn {
+    margin-bottom: 28px;
+  }
+
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 64px 24px;
+    text-align: center;
+    color: $text-muted;
+    border: 1px dashed $border;
+    border-radius: $radius-lg;
+    margin-top: 12px;
+    
+    p {
+      font-size: 16px;
+      font-weight: 500;
+      color: $text-secondary;
+    }
+    span {
+      font-size: 13px;
+      color: $text-muted;
+      margin-bottom: 8px;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+}
+//heading
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+// ─── Course Card (Grid Item) ──────────────────────────────────────────────────
+.course-card {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 18px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  &__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-md;
+    background: $accent-light;
+    // border: 1px solid rgba($accent, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent;
+    flex-shrink: 0;
+  }
+
+  &__info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: $font-display;
+    font-size: 17px;
+    font-weight: 600;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__meta {
+    font-size: 12px;
+    color: $text-muted;
+    font-family: $font-mono;
+  }
+
+  &__mastery {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__mastery-bar {
+    flex: 1;
+    height: 5px;
+    background: rgba($border-light, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  &__mastery-fill {
+    height: 100%;
+    background: $accent;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    min-width: 4px;
+  }
+
+  &__mastery-label {
+    font-size: 11px;
+    color: $text-muted;
+    font-family: $font-mono;
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
+
+  &__actions {
+    display: flex;
+  }
+
+  &__main-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 16px;
+  }
+
+  &__arrow {
+    margin-left: auto;
+  }
+
+  .card-top {
+    padding: 18px;
+    border-radius: calc($radius-md + 16px);
+    background: rgba($accent-light, 0.3);
+  }
+
+  .card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px 16px;
+  }
+}
+
+// ─── Course Detail View ───────────────────────────────────────────────────────
+.course-detail {
+  // max-width: 720px;
+
+  &__back {
+    margin-bottom: 24px;
+  }
+
+  // Mastery bar
+  &__mastery-bar-wrap {
+    height: 6px;
+    background: $border;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  &__mastery-bar-fill {
+    height: 100%;
+    background: $accent;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    min-width: 4px;
+  }
+
+  // Stats row
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+
+    @media (max-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 16px 8px;
+    background: $bg-cont;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    text-align: center;
+
+    svg {
+      color: $accent;
+    }
+  }
+
+  &__stat-val {
+    font-family: $font-mono;
+    font-size: 24px;
+    font-weight: 500;
+    color: $text-primary;
+    line-height: 1;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  // Action buttons
+  &__actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+
+  // Cards section
+  &__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__cards-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+    // text-transform: capitalize;
+    letter-spacing: 0.5px;
+
+    svg {
+      color: $accent;
+    }
+  }
+
+  &__cards-list {
+    display: grid;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__empty {
+    font-size: 13px;
+    color: $text-muted;
+    padding: 24px;
+    text-align: center;
+    border: 1px dashed $border;
+    border-radius: $radius-md;
+  }
+
+  &__see-more {
+    width: auto;
+    align-self: start;
+    justify-content: center;
+    margin-top: 4px;
+  }
+}
+
+// ─── Card Item ────────────────────────────────────────────────────────────────
+.course-card-item {
+  background: rgba($bg-card, 0.2);
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: $transition-fast;
+
+  &:hover {
+    border-color: $border-light;
+  }
+
+  &--expanded {
+    border-color: rgba($accent, 0.1);
+    background: rgba($accent, 0.03);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  &__delete {
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: $radius-sm;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $danger;
+      background: rgba($danger, 0.1);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  &__topic {
+    font-size: 11px;
+    font-weight: 500;
+    color: $accent;
+    font-family: $font-mono;
+    background: rgba($accent, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  &__cda {
+    font-size: 11px;
+    font-family: $font-mono;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  &__toggle {
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: $radius-sm;
+    transition: $transition-fast;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $text-primary;
+      background: $bg-hover;
+    }
+  }
+
+  &__front {
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-primary;
+    line-height: 1.5;
+  }
+
+  &__back-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__divider {
+    height: 1px;
+    background: $border;
+  }
+
+  &__back {
+    font-size: 13px;
+    color: $text-secondary;
+    line-height: 1.6;
+  }
+}
+
+// ─── Shared CDA Colors ────────────────────────────────────────────────────────
+.cda--1 {
+  background: rgba(#4caf82, 0.12);
+  color: #4caf82;
+}
+.cda--2 {
+  background: rgba(#7ec87e, 0.12);
+  color: #7ec87e;
+}
+.cda--3 {
+  background: rgba(#e8c23a, 0.12);
+  color: #e8c23a;
+}
+.cda--4 {
+  background: rgba(#e8943a, 0.12);
+  color: #e8943a;
+}
+.cda--5 {
+  background: rgba(#e05c5c, 0.12);
+  color: #e05c5c;
+}
+
+// ─── Mobile Responsive ────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .courses__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-detail {
+    &__actions {
+      flex-wrap: wrap;
+
+      .btn {
+        flex: 1;
+        justify-content: center;
+        min-width: 120px;
+      }
+    }
+  }
+}

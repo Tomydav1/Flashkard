@@ -1,0 +1,234 @@
+@use "../styles/variables" as *;
+
+.account {
+  // max-width: 600px;
+
+  // ── Profile Card ───────────────────────────────────────────────────────────
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 16px;
+  }
+
+  &__avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba($accent, 0.1);
+    border: 1px solid rgba($accent, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent;
+    flex-shrink: 0;
+  }
+
+  &__profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__profile-name {
+    font-family: $font-display;
+    font-size: 20px;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__profile-sub {
+    font-size: 13px;
+    color: $text-muted;
+    line-height: 1.5;
+  }
+
+  // ── Sections ───────────────────────────────────────────────────────────────
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    &--danger {
+      border-color: rgba($danger, 0.25);
+      background: rgba($danger, 0.04);
+    }
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $text-secondary;
+
+    svg {
+      color: $accent;
+    }
+
+    &--danger svg {
+      color: $danger;
+    }
+    &--danger {
+      color: $danger;
+    }
+  }
+
+  // ── Field ──────────────────────────────────────────────────────────────────
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 12px;
+      color: $text-muted;
+      font-weight: 500;
+    }
+  }
+
+  &__id-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: $bg-dark;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    padding: 10px 14px;
+  }
+
+  &__id {
+    font-family: $font-mono;
+    font-size: 13px;
+    color: $text-secondary;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: $radius-sm;
+    background: $bg-hover;
+    border: 1px solid $border;
+    color: $text-secondary;
+    font-family: $font-body;
+    font-size: 12px;
+    cursor: pointer;
+    transition: $transition-fast;
+    flex-shrink: 0;
+
+    &:hover {
+      color: $text-primary;
+      border-color: $border-light;
+    }
+  }
+
+  &__field-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    font-size: 12px;
+    color: $text-muted;
+    line-height: 1.5;
+
+    svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: $accent;
+    }
+  }
+
+  // ── Stats Grid ─────────────────────────────────────────────────────────────
+  &__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+
+    @media (max-width: 500px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 8px;
+    background: $bg-dark;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    text-align: center;
+  }
+
+  &__stat-val {
+    font-family: $font-mono;
+    font-size: 22px;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: $text-muted;
+  }
+
+  // ── Danger Zone ────────────────────────────────────────────────────────────
+  &__danger-desc {
+    font-size: 13px;
+    color: $text-secondary;
+    line-height: 1.6;
+  }
+
+  &__confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    p {
+      font-size: 13px;
+      color: $danger;
+      font-weight: 500;
+    }
+  }
+
+  &__confirm-btns {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+// ─── Mobile Responsive ────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .account {
+    &__profile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    &__stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    &__confirm-btns {
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    &__id-row {
+      flex-wrap: wrap;
+    }
+  }
+}

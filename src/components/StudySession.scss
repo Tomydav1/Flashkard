@@ -1,0 +1,625 @@
+@use "../styles/variables" as *;
+
+.study {
+  // max-width: 720px;
+
+  // ── Progress Bar ───────────────────────────────────────────────────────────
+  &__progress {
+    height: 4px;
+    background: $border;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  &__progress-fill {
+    height: 100%;
+    background: $accent;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    min-width: 4px;
+  }
+
+  // ── Last Studied ───────────────────────────────────────────────────────────
+  &__last {
+    margin-bottom: 28px;
+  }
+
+  &__last-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-muted;
+    margin-bottom: 10px;
+
+    svg {
+      color: $accent;
+    }
+  }
+
+  &__last-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__last-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__last-course {
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $accent;
+    background: rgba($accent, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  &__last-front {
+    font-size: 15px;
+    font-weight: 500;
+    color: $text-primary;
+    line-height: 1.5;
+  }
+
+  &__last-back {
+    font-size: 13px;
+    color: $text-secondary;
+    line-height: 1.6;
+    padding-top: 10px;
+    border-top: 1px solid $border;
+
+    // Support for markdown-rendered content
+
+    p {
+      margin: 4px 0;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+  }
+
+  // ── Preview Card ───────────────────────────────────────────────────────────
+  &__preview {
+    margin-bottom: 28px;
+  }
+
+  &__preview-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+
+    svg {
+      color: $accent;
+    }
+  }
+
+  &__preview-card {
+    cursor: default;
+    &:hover {
+      border-color: $border;
+      background: $bg-card;
+    }
+  }
+
+  &__preview-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__preview-course {
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $accent;
+    background: rgba($accent, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  &__preview-topic {
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $text-secondary;
+    background: $bg-hover;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  &__preview-front {
+    font-size: 15px;
+    font-weight: 500;
+    color: $text-primary;
+    line-height: 1.5;
+  }
+
+  &__preview-back {
+    font-size: 13px;
+    color: $text-secondary;
+    line-height: 1.6;
+    padding-top: 10px;
+    border-top: 1px solid $border;
+
+    // Support for markdown-rendered content
+    p {
+      margin: 4px 0;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+  }
+
+  // ── Start Button ───────────────────────────────────────────────────────────
+  &__start-btn {
+    padding: 13px 28px;
+    font-size: 15px;
+  }
+
+  // ── Active Session ─────────────────────────────────────────────────────────
+  &__session {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // .prev-btn {
+  //   align-items: center;
+  //   gap: 6px;
+  //   padding: 8px 12px;
+  //   border-radius: $radius-md;
+  //   border: 1px solid $border;
+  //   background: transparent;
+  //   cursor: pointer;
+  //   font-family: $font-body;
+  //   transition: $transition-fast;
+
+  //   &:hover {
+  //     transform: translateY(-2px);
+  //     background: rgba($border, 0.1);
+  //   }
+
+  //   &:active {
+  //     transform: scale(0.97);
+  //   }
+  // }
+
+  &__card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  &__card-course {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $accent;
+    background: rgba($accent, 0.1);
+    padding: 3px 9px;
+    border-radius: 10px;
+  }
+
+  &__card-topic {
+    font-size: 12px;
+    font-family: $font-mono;
+    color: $text-secondary;
+    background: $bg-hover;
+    padding: 3px 9px;
+    border-radius: 10px;
+  }
+
+  // ── Flashcard ──────────────────────────────────────────────────────────────
+  &__card {
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    padding: 36px 32px;
+    transition: $transition-normal;
+    position: relative;
+
+    &:hover:not(&--flipped) {
+      border-color: rgba($accent, 0.3);
+      background: rgba($bg-card, 0.9);
+    }
+
+    &--flipped {
+      cursor: default;
+      align-items: stretch;
+      text-align: left;
+      justify-content: flex-start;
+    }
+  }
+
+  &__card-front {
+    font-family: $font-display;
+    font-size: 22px;
+    line-height: 1.4;
+    color: $text-primary;
+    font-weight: 600;
+  }
+
+  &__card-answer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  &__card-divider {
+    height: 1px;
+    background: $border;
+    width: 100%;
+  }
+
+  &__card-back {
+    font-size: 15px;
+    color: $text-secondary;
+    line-height: 1.7;
+
+    // Support for markdown-rendered content
+    strong {
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    ul {
+      list-style: disc;
+      padding-left: 24px;
+      margin: 8px 0;
+
+      li {
+        margin-bottom: 6px;
+
+        strong {
+          font-weight: 600;
+          color: $text-primary;
+        }
+      }
+    }
+
+    p {
+      margin: 6px 0;
+
+      &:first-child {
+        margin-top: 0;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      strong {
+        font-weight: 600;
+        color: $text-primary;
+      }
+    }
+  }
+
+  &__card-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: $text-muted;
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  // ── Show Answer ───────────────────────────────────────────────────────────
+  &__show-answer {
+    display: flex;
+    justify-content: center;
+  }
+
+  // ── Grade Buttons ──────────────────────────────────────────────────────────
+  &__grades {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__grades-label {
+    font-size: 13px;
+    color: $text-secondary;
+    text-align: center;
+  }
+
+  &__grades-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+
+    @media (max-width: 600px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__grade-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 12px 8px;
+    border-radius: $radius-md;
+    border: 1px solid $border;
+    background: $bg-cont;
+    cursor: pointer;
+    font-family: $font-body;
+    transition: $transition-fast;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  &__grade-num {
+    font-family: $font-mono;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  &__grade-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  &__grade-sub {
+    font-size: 10px;
+    color: $text-muted;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  // Grade color variants
+  &__grade-btn--g0 {
+    border-color: rgba(#e05c5c, 0.4);
+    .study__grade-num {
+      color: #e05c5c;
+    }
+    &:hover {
+      background: rgba(#e05c5c, 0.1);
+    }
+  }
+  &__grade-btn--g1 {
+    border-color: rgba(#e8943a, 0.4);
+    .study__grade-num {
+      color: #e8943a;
+    }
+    &:hover {
+      background: rgba(#e8943a, 0.1);
+    }
+  }
+  &__grade-btn--g2 {
+    border-color: rgba(#e8c23a, 0.4);
+    .study__grade-num {
+      color: #e8c23a;
+    }
+    &:hover {
+      background: rgba(#e8c23a, 0.1);
+    }
+  }
+  &__grade-btn--g3 {
+    border-color: rgba(#7ec87e, 0.4);
+    .study__grade-num {
+      color: #7ec87e;
+    }
+    &:hover {
+      background: rgba(#7ec87e, 0.1);
+    }
+  }
+  &__grade-btn--g4 {
+    border-color: rgba(#4caf82, 0.4);
+    .study__grade-num {
+      color: #4caf82;
+    }
+    &:hover {
+      background: rgba(#4caf82, 0.1);
+    }
+  }
+  &__grade-btn--g5 {
+    border-color: rgba(#5c9fe8, 0.4);
+    .study__grade-num {
+      color: #5c9fe8;
+    }
+    &:hover {
+      background: rgba(#5c9fe8, 0.1);
+    }
+  }
+
+  // ── Complete Screen ────────────────────────────────────────────────────────
+  &__complete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 80px 40px;
+
+    svg {
+      color: $success;
+    }
+
+    h2 {
+      font-family: $font-display;
+      font-size: 28px;
+      color: $text-primary;
+    }
+
+    p {
+      font-size: 15px;
+      color: $text-secondary;
+      max-width: 360px;
+    }
+  }
+
+  &__complete-stats {
+    display: flex;
+    gap: 32px;
+    margin: 16px 0;
+  }
+
+  &__complete-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    span {
+      font-family: $font-mono;
+      font-size: 32px;
+      font-weight: 500;
+      color: $accent;
+    }
+
+    label {
+      font-size: 12px;
+      color: $text-muted;
+    }
+  }
+}
+
+// Shared CDA color classes (reused from GenerateCards)
+.cda--1 {
+  background: rgba(#4caf82, 0.12);
+  color: #4caf82;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--2 {
+  background: rgba(#7ec87e, 0.12);
+  color: #7ec87e;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--3 {
+  background: rgba(#e8c23a, 0.12);
+  color: #e8c23a;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--4 {
+  background: rgba(#e8943a, 0.12);
+  color: #e8943a;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+.cda--5 {
+  background: rgba(#e05c5c, 0.12);
+  color: #e05c5c;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: $font-mono;
+  font-weight: 500;
+}
+
+// ─── Mobile Responsive ────────────────────────────────────────────────────────
+@media (max-width: 768px) {
+  .study {
+    &__card {
+      padding: 20px 16px;
+    }
+
+    &__card-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    &__card-nav {
+      width: 100%;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    &__start-actions {
+      flex-direction: column;
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    &__complete-stats {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .study__grades-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
